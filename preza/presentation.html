@@ -177,7 +177,7 @@
       flex-shrink: 0;
     }
     .slide-header h2 {
-      font-size: clamp(15px, 1.8vw, 22px);
+      font-size: clamp(17px, 2.1vw, 26px);
       color: white;
       font-weight: 700;
     }
@@ -196,17 +196,17 @@
       border-top: 1px solid var(--gray-light);
       display: flex;
       justify-content: space-between;
-      font-size: 11px;
+      font-size: 13px;
       color: var(--gray);
       flex-shrink: 0;
       background: var(--bg);
     }
 
     /* Typography */
-    p { font-size: clamp(11px, 1.1vw, 14px); line-height: 1.55; margin-bottom: 8px; }
+    p { font-size: clamp(13px, 1.35vw, 17px); line-height: 1.55; margin-bottom: 8px; }
     .lead { color: var(--gray); margin-bottom: 14px; }
     h3 {
-      font-size: clamp(12px, 1.2vw, 15px);
+      font-size: clamp(14px, 1.45vw, 18px);
       color: var(--blue);
       margin: 14px 0 8px;
       font-weight: 700;
@@ -214,7 +214,7 @@
     h3:first-child { margin-top: 0; }
     ul { list-style: none; padding: 0; }
     ul li {
-      font-size: clamp(10px, 1.05vw, 13px);
+      font-size: clamp(12px, 1.25vw, 15px);
       line-height: 1.5;
       padding: 3px 0 3px 16px;
       position: relative;
@@ -231,7 +231,7 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: clamp(9px, 0.95vw, 12px);
+      font-size: clamp(11px, 1.15vw, 14px);
       margin-top: 8px;
     }
     th {
@@ -264,22 +264,22 @@
       border-radius: 4px;
       padding: 12px 14px;
     }
-    .card h3 { margin-top: 0; font-size: clamp(11px, 1.1vw, 13px); }
-    .card ul li { font-size: clamp(9px, 0.95vw, 11.5px); }
+    .card h3 { margin-top: 0; font-size: clamp(13px, 1.3vw, 16px); }
+    .card ul li { font-size: clamp(11px, 1.15vw, 14px); }
     .verdict {
       margin-top: 12px;
       padding: 10px 14px;
       background: var(--accent-bg);
       border-left: 4px solid var(--blue);
       border-radius: 0 4px 4px 0;
-      font-size: clamp(11px, 1.1vw, 13px);
+      font-size: clamp(13px, 1.3vw, 16px);
     }
     .verdict strong { color: var(--navy); }
     .inn-badge {
       display: inline-block;
       background: var(--navy);
       color: white;
-      font-size: 11px;
+      font-size: 13px;
       padding: 2px 8px;
       border-radius: 3px;
       margin-bottom: 10px;
@@ -290,7 +290,7 @@
       display: inline-block;
       padding: 2px 8px;
       border-radius: 3px;
-      font-size: 11px;
+      font-size: 13px;
       font-weight: 700;
     }
     .badge-high { background: #d4edda; color: var(--green); }
@@ -309,7 +309,7 @@
       font-size: 12px;
     }
 
-    .note { font-size: 11px; color: var(--gray); font-style: italic; margin-bottom: 8px; }
+    .note { font-size: 13px; color: var(--gray); font-style: italic; margin-bottom: 8px; }
 
     a {
       color: var(--blue);
@@ -330,7 +330,7 @@
       border-radius: 4px;
       padding: 14px 18px;
       margin-top: 16px;
-      font-size: clamp(11px, 1.1vw, 13px);
+      font-size: clamp(13px, 1.3vw, 16px);
       line-height: 1.55;
     }
 
@@ -355,7 +355,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 11px;
+      font-size: 13px;
       font-weight: 700;
       color: white;
       background: var(--navy);
@@ -364,6 +364,21 @@
     .thumb:hover { border-color: var(--blue-light); }
     .thumb.active { border-color: var(--orange); background: var(--blue); }
     .thumb.t-title { background: #0072a1; }
+
+
+    .competitors-section { margin-top: 10px; }
+    .competitors-section h3 { margin-top: 8px; margin-bottom: 6px; font-size: clamp(13px, 1.35vw, 16px); }
+    .competitors-table { margin-top: 4px; font-size: clamp(12px, 1.25vw, 15px); }
+    .competitors-table th { padding: 5px 6px; font-size: clamp(10px, 1.05vw, 12px); }
+    .competitors-table td { padding: 4px 6px; font-size: clamp(10px, 1.05vw, 12px); }
+    .competitors-table .rank-col { width: 5%; text-align: center; }
+    .competitors-table .score-col { width: 8%; text-align: center; white-space: nowrap; }
+    .competitors-table .contact-col { width: 22%; }
+    .slide-body.dense { padding: 14px 22px 10px; }
+    .company-grid.compact { gap: 10px; }
+    .company-grid.compact .card { padding: 8px 10px; }
+    .company-grid.compact .card ul li { font-size: clamp(12px, 1.25vw, 15px); padding: 2px 0 2px 14px; }
+    .verdict.compact { margin-top: 8px; padding: 8px 12px; font-size: clamp(12px, 1.2vw, 14px); }
 
     @media print {
       @page { size: A4 landscape; margin: 10mm; }
@@ -511,9 +526,9 @@
         <h2>АО «Ардатовский светотехнический завод» (АСТЗ)</h2>
         <span class="logo-text">АконсТранс</span>
       </div>
-      <div class="slide-body">
+      <div class="slide-body dense">
         <span class="inn-badge">ИНН 1301011495</span>
-        <div class="company-grid">
+        <div class="company-grid compact">
           <div class="card">
             <h3>Ключевые факты</h3>
             <ul>
@@ -541,7 +556,19 @@
             </ul>
           </div>
         </div>
-        <div class="verdict"><strong>Оценка:</strong> Средне-высокая — рабочий вариант при дополнительной проверке</div>
+        <div class="verdict compact"><strong>Оценка:</strong> Средне-высокая — рабочий вариант при дополнительной проверке</div>
+
+        <div class="competitors-section">
+          <h3>Конкуренты в сегменте светотехники (ТОП-5)</h3>
+          <table class="competitors-table">
+            <tr><th class="rank-col">№</th><th>Компания</th><th class="contact-col">Контакты</th><th class="score-col">Рейтинг</th><th>Краткое обоснование</th></tr>
+            <tr><td class="center">1</td><td><strong>ООО «Световые Технологии»</strong></td><td><a href="https://www.ltcompany.com" target="_blank" rel="noopener">ltcompany.com</a><br>Москва</td><td><span class="badge badge-high">9,5</span></td><td>Крупнейший российский производитель LED, федеральные проекты, широкий ассортимент</td></tr>
+            <tr><td class="center">2</td><td><strong>ООО «ФОКУС»</strong></td><td><a href="https://ledsvet.ru" target="_blank" rel="noopener">ledsvet.ru</a><br>+7 (499) 921-02-73</td><td><span class="badge badge-high">9,0</span></td><td>Полный производственный цикл, ISO 9001, 2000+ моделей промышленного и уличного освещения</td></tr>
+            <tr><td class="center">3</td><td><strong>Завод «Энерго-Арсенал» (ITL)</strong></td><td><a href="https://itl-light.ru" target="_blank" rel="noopener">itl-light.ru</a><br>Россия</td><td><span class="badge badge-high">8,5</span></td><td>Реестр Минпромторга, 245 госконтрактов, промышленное и уличное освещение</td></tr>
+            <tr><td class="center">4</td><td><strong>БСТЗ</strong></td><td><a href="https://bstz.ru" target="_blank" rel="noopener">bstz.ru</a><br>Россия</td><td><span class="badge badge-mid">8,0</span></td><td>Собственное производство LED, гарантия 7 лет, светотехнический расчёт под проект</td></tr>
+            <tr><td class="center">5</td><td><strong>АО «Ледванс»</strong></td><td><a href="https://ledvance.ru" target="_blank" rel="noopener">ledvance.ru</a><br>+7 (495) 935-70-70</td><td><span class="badge badge-mid">8,0</span></td><td>Мировой бренд, высокое качество, но более высокая цена и корпоративные процедуры</td></tr>
+          </table>
+        </div>
       </div>
       <div class="slide-footer">
         <span>ООО «АконсТранс» | Сравнительный анализ контрагентов</span>
@@ -555,9 +582,9 @@
         <h2>ООО «КМ-Профиль» (бренд «СИСТЕМА КМ»)</h2>
         <span class="logo-text">АконсТранс</span>
       </div>
-      <div class="slide-body">
+      <div class="slide-body dense">
         <span class="inn-badge">ИНН 5024094889</span>
-        <div class="company-grid">
+        <div class="company-grid compact">
           <div class="card">
             <h3>Ключевые факты</h3>
             <ul>
@@ -585,7 +612,19 @@
             </ul>
           </div>
         </div>
-        <div class="verdict"><strong>Оценка:</strong> Средне-высокая — перспективен для кабельных систем, с осторожностью</div>
+        <div class="verdict compact"><strong>Оценка:</strong> Средне-высокая — перспективен для кабельных систем, с осторожностью</div>
+
+        <div class="competitors-section">
+          <h3>Конкуренты в сегменте кабеленесущих систем (ТОП-5)</h3>
+          <table class="competitors-table">
+            <tr><th class="rank-col">№</th><th>Компания</th><th class="contact-col">Контакты</th><th class="score-col">Рейтинг</th><th>Краткое обоснование</th></tr>
+            <tr><td class="center">1</td><td><strong>ДКС (Combitech)</strong></td><td><a href="https://www.dkc.ru" target="_blank" rel="noopener">dkc.ru</a><br>8-800-250-52-63</td><td><span class="badge badge-high">9,5</span></td><td>Лидер рынка, система Combitech — отраслевой стандарт, BIM и техподдержка</td></tr>
+            <tr><td class="center">2</td><td><strong>OSTEC</strong></td><td><a href="https://ostec.ru" target="_blank" rel="noopener">ostec.ru</a><br>6 филиалов в РФ</td><td><span class="badge badge-high">9,0</span></td><td>Крупнейший ассортимент лотков, заводы в Калуге и Электростали</td></tr>
+            <tr><td class="center">3</td><td><strong>EKF-Line</strong></td><td><a href="https://ekfline.ekfgroup.com" target="_blank" rel="noopener">ekfline.ekfgroup.com</a><br>Россия</td><td><span class="badge badge-high">9,0</span></td><td>Собственное производство в РФ, патентованная технология, широкая линейка аксессуаров</td></tr>
+            <tr><td class="center">4</td><td><strong>ЗКМК</strong></td><td><a href="https://zavod-kmk.ru" target="_blank" rel="noopener">zavod-kmk.ru</a><br>Москва, СПб, Н. Новгород</td><td><span class="badge badge-mid">8,5</span></td><td>12 000+ позиций, быстрое изготовление на заказ, сертификация по ГОСТ</td></tr>
+            <tr><td class="center">5</td><td><strong>ПКФ «Кубань-Лоток»</strong></td><td><a href="https://www.kubanlotok.ru" target="_blank" rel="noopener">kubanlotok.ru</a><br>ЮФО, Москва, СПб</td><td><span class="badge badge-mid">8,0</span></td><td>Российский производитель, аналоги ДКС/КМ, конкурентная цена для проектов</td></tr>
+          </table>
+        </div>
       </div>
       <div class="slide-footer">
         <span>ООО «АконсТранс» | Сравнительный анализ контрагентов</span>
@@ -599,9 +638,9 @@
         <h2>ООО «Технологии света»</h2>
         <span class="logo-text">АконсТранс</span>
       </div>
-      <div class="slide-body">
+      <div class="slide-body dense">
         <span class="inn-badge">ИНН 6123016770</span>
-        <div class="company-grid">
+        <div class="company-grid compact">
           <div class="card">
             <h3>Ключевые факты</h3>
             <ul>
@@ -629,7 +668,19 @@
             </ul>
           </div>
         </div>
-        <div class="verdict"><strong>Оценка:</strong> Средняя — нишевый производитель, перспективен после верификации</div>
+        <div class="verdict compact"><strong>Оценка:</strong> Средняя — нишевый производитель, перспективен после верификации</div>
+
+        <div class="competitors-section">
+          <h3>Конкуренты в сегменте LED-освещения (ТОП-5)</h3>
+          <table class="competitors-table">
+            <tr><th class="rank-col">№</th><th>Компания</th><th class="contact-col">Контакты</th><th class="score-col">Рейтинг</th><th>Краткое обоснование</th></tr>
+            <tr><td class="center">1</td><td><strong>ООО «Световые Технологии»</strong></td><td><a href="https://www.ltcompany.com" target="_blank" rel="noopener">ltcompany.com</a><br>Москва</td><td><span class="badge badge-high">9,5</span></td><td>Лидер рынка LED в РФ, крупные проекты, широкая продуктовая линейка</td></tr>
+            <tr><td class="center">2</td><td><strong>ООО «ФОКУС»</strong></td><td><a href="https://ledsvet.ru" target="_blank" rel="noopener">ledsvet.ru</a><br>+7 (499) 921-02-73</td><td><span class="badge badge-high">9,0</span></td><td>Крупный НПК, промышленное и уличное освещение, развитая дистрибуция</td></tr>
+            <tr><td class="center">3</td><td><strong>БСТЗ</strong></td><td><a href="https://bstz.ru" target="_blank" rel="noopener">bstz.ru</a><br>Россия</td><td><span class="badge badge-high">8,5</span></td><td>Полный цикл производства, гарантия 7 лет, проектный подход</td></tr>
+            <tr><td class="center">4</td><td><strong>ООО «ЛидерСветоДиодов» (LSD)</strong></td><td><a href="https://lsd-group.ru" target="_blank" rel="noopener">lsd-group.ru</a><br>Саранск, Москва</td><td><span class="badge badge-mid">8,0</span></td><td>Собственное производство + дилерство Ферекс/Эра, широкий ассортимент</td></tr>
+            <tr><td class="center">5</td><td><strong>ООО «Пром-Свет»</strong></td><td><a href="https://prom-svet.com" target="_blank" rel="noopener">prom-svet.com</a><br>Россия</td><td><span class="badge badge-mid">7,5</span></td><td>Нишевый производитель промышленных LED-светильников, конкурентная цена</td></tr>
+          </table>
+        </div>
       </div>
       <div class="slide-footer">
         <span>ООО «АконсТранс» | Сравнительный анализ контрагентов</span>
@@ -643,9 +694,9 @@
         <h2>АО «Ледванс» (Ledvance)</h2>
         <span class="logo-text">АконсТранс</span>
       </div>
-      <div class="slide-body">
+      <div class="slide-body dense">
         <span class="inn-badge">ИНН 6731002815</span>
-        <div class="company-grid">
+        <div class="company-grid compact">
           <div class="card">
             <h3>Ключевые факты</h3>
             <ul>
@@ -674,7 +725,19 @@
             </ul>
           </div>
         </div>
-        <div class="verdict"><strong>Оценка:</strong> Высокая — наиболее надёжный партнёр по светотехнике</div>
+        <div class="verdict compact"><strong>Оценка:</strong> Высокая — наиболее надёжный партнёр по светотехнике</div>
+
+        <div class="competitors-section">
+          <h3>Конкуренты на рынке светотехники (ТОП-5)</h3>
+          <table class="competitors-table">
+            <tr><th class="rank-col">№</th><th>Компания</th><th class="contact-col">Контакты</th><th class="score-col">Рейтинг</th><th>Краткое обоснование</th></tr>
+            <tr><td class="center">1</td><td><strong>Signify (Philips)</strong></td><td><a href="https://www.signify.com" target="_blank" rel="noopener">signify.com</a><br>Глобальный бренд</td><td><span class="badge badge-high">9,5</span></td><td>Мировой лидер освещения, премиум-сегмент, ограниченное присутствие в РФ после 2022</td></tr>
+            <tr><td class="center">2</td><td><strong>Navigator</strong></td><td><a href="https://navigator-light.ru" target="_blank" rel="noopener">navigator-light.ru</a><br>+7 (495) 727-27-77</td><td><span class="badge badge-high">9,0</span></td><td>Крупный российский бренд, массовый и профессиональный сегмент, своё производство</td></tr>
+            <tr><td class="center">3</td><td><strong>Gauss</strong></td><td><a href="https://b2b.gauss.ru" target="_blank" rel="noopener">b2b.gauss.ru</a><br>+7 (495) 649-81-33</td><td><span class="badge badge-high">8,5</span></td><td>Быстрорастущий бренд LED-ламп и светильников, широкая розничная сеть</td></tr>
+            <tr><td class="center">4</td><td><strong>Feron</strong></td><td><a href="https://feron.ru" target="_blank" rel="noopener">feron.ru</a><br>Россия</td><td><span class="badge badge-mid">8,0</span></td><td>Массовый сегмент, доступные цены, широкое присутствие в retail и B2B</td></tr>
+            <tr><td class="center">5</td><td><strong>ООО «Световые Технологии»</strong></td><td><a href="https://www.ltcompany.com" target="_blank" rel="noopener">ltcompany.com</a><br>Москва</td><td><span class="badge badge-mid">8,0</span></td><td>Крупный отечественный производитель, сильные позиции в профессиональном сегменте</td></tr>
+          </table>
+        </div>
       </div>
       <div class="slide-footer">
         <span>ООО «АконсТранс» | Сравнительный анализ контрагентов</span>
