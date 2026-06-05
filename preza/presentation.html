@@ -366,11 +366,38 @@
     .thumb.t-title { background: #0072a1; }
 
     @media print {
-      body { background: white; overflow: visible; height: auto; }
-      .toolbar, .thumbs { display: none; }
-      .main { padding: 0; }
-      .slide-viewport { width: 100%; box-shadow: none; border-radius: 0; }
-      .slide { display: flex !important; opacity: 1 !important; position: relative; page-break-after: always; }
+      @page { size: A4 landscape; margin: 10mm; }
+
+      body { background: white !important; overflow: visible !important; height: auto !important; }
+      .toolbar, .thumbs { display: none !important; }
+
+      .main {
+        padding: 0 !important;
+        display: block !important;
+        overflow: visible !important;
+        height: auto !important;
+      }
+
+      .slide-viewport {
+        width: auto !important;
+        max-height: none !important;
+        height: auto !important;
+        aspect-ratio: auto !important;
+        overflow: visible !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+      }
+
+      .slide {
+        position: relative !important;
+        inset: auto !important;
+        display: flex !important;
+        opacity: 1 !important;
+        break-after: page;
+        page-break-after: always;
+      }
+
+      .slide-body { overflow: visible !important; }
     }
   </style>
 </head>
