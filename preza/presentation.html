@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Сравнительный анализ контрагентов — Лобова Т.А.</title>
+  <style>
+    :root {
+      --navy: #034a7a;
+      --blue: #0372a1;
+      --blue-light: #407ca4;
+      --dark: #1e1e20;
+      --orange: #ec950d;
+      --orange-dark: #f47f37;
+      --bg: #f5f7f9;
+      --white: #ffffff;
+      --gray: #6a6b74;
+      --gray-light: #e1e4e6;
+      --green: #519947;
+      --red: #bf162b;
+      --accent-bg: #e8f4fa;
+      --toolbar-h: 44px;
+      --thumbs-h: 56px;
+      --chrome-pad: 32px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", Calibri, Arial, sans-serif;
+      background: #283a47;
+      color: var(--dark);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 20px;
+      height: var(--toolbar-h);
+      background: var(--dark);
+      color: var(--white);
+      flex-shrink: 0;
+      z-index: 100;
+    }
+    .toolbar-left { display: flex; align-items: center; gap: 16px; }
+    .brand { font-weight: 700; color: var(--orange); font-size: 14px; letter-spacing: 0.5px; }
+    .toolbar-title { font-size: 13px; color: #b5edff; }
+    .toolbar-right { display: flex; align-items: center; gap: 10px; }
+    .btn {
+      background: var(--blue);
+      color: white;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 13px;
+      font-family: inherit;
+      transition: background 0.15s;
+    }
+    .btn:hover { background: var(--navy); }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--blue-light);
+      color: #b5edff;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.08); }
+    .slide-counter {
+      font-size: 13px;
+      color: #a0a6ab;
+      min-width: 60px;
+      text-align: center;
+    }
+
+    /* Main area */
+    .main {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 20px;
+      overflow: hidden;
+    }
+
+    /* Slide container 16:9 — размер с учётом панели и миниатюр */
+    .slide-viewport {
+      --avail-h: calc(100vh - var(--toolbar-h) - var(--thumbs-h) - var(--chrome-pad));
+      --avail-w: calc(100vw - 40px);
+      width: min(var(--avail-w), calc(var(--avail-h) * 16 / 9));
+      max-height: var(--avail-h);
+      aspect-ratio: 16 / 9;
+      flex-shrink: 0;
+      position: relative;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.45);
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+    .slide.active { display: flex; opacity: 1; }
+
+    /* Title slide */
+    .slide-title {
+      background: var(--navy);
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .slide-title::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 6px;
+      background: var(--orange);
+    }
+    .slide-title::after {
+      content: "";
+      position: absolute;
+      right: 0; top: 0; bottom: 0;
+      width: 45%;
+      background: #0072a1;
+      clip-path: polygon(30% 0, 100% 0, 100% 100%, 0 100%);
+    }
+    .title-content {
+      position: relative;
+      z-index: 1;
+      padding: 12% 8% 8%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .title-content h1 {
+      font-size: clamp(22px, 3.2vw, 38px);
+      color: white;
+      line-height: 1.2;
+      margin-bottom: 16px;
+      max-width: 70%;
+    }
+    .title-content .subtitle {
+      font-size: clamp(13px, 1.5vw, 17px);
+      color: #b5edff;
+      margin-bottom: 8px;
+      max-width: 65%;
+    }
+    .title-content .author {
+      margin-top: 32px;
+      font-size: clamp(12px, 1.3vw, 15px);
+      color: #b5edff;
+    }
+    .title-content .author strong { color: white; }
+
+    /* Content slides */
+    .slide-content {
+      background: var(--bg);
+    }
+    .slide-header {
+      background: var(--navy);
+      padding: 14px 28px 12px;
+      border-bottom: 3px solid var(--orange);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .slide-header h2 {
+      font-size: clamp(15px, 1.8vw, 22px);
+      color: white;
+      font-weight: 700;
+    }
+    .slide-header .logo-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--blue-light);
+    }
+    .slide-body {
+      flex: 1;
+      padding: 20px 28px 16px;
+      overflow-y: auto;
+    }
+    .slide-footer {
+      padding: 8px 28px;
+      border-top: 1px solid var(--gray-light);
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--gray);
+      flex-shrink: 0;
+      background: var(--bg);
+    }
+
+    /* Typography */
+    p { font-size: clamp(11px, 1.1vw, 14px); line-height: 1.55; margin-bottom: 8px; }
+    .lead { color: var(--gray); margin-bottom: 14px; }
+    h3 {
+      font-size: clamp(12px, 1.2vw, 15px);
+      color: var(--blue);
+      margin: 14px 0 8px;
+      font-weight: 700;
+    }
+    h3:first-child { margin-top: 0; }
+    ul { list-style: none; padding: 0; }
+    ul li {
+      font-size: clamp(10px, 1.05vw, 13px);
+      line-height: 1.5;
+      padding: 3px 0 3px 16px;
+      position: relative;
+    }
+    ul li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--orange);
+      font-weight: bold;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: clamp(9px, 0.95vw, 12px);
+      margin-top: 8px;
+    }
+    th {
+      background: var(--navy);
+      color: white;
+      padding: 7px 8px;
+      text-align: left;
+      font-weight: 700;
+    }
+    th.center, td.center { text-align: center; }
+    td {
+      padding: 6px 8px;
+      border: 1px solid var(--gray-light);
+      vertical-align: top;
+      line-height: 1.4;
+    }
+    tr:nth-child(even) td { background: var(--white); }
+    tr:nth-child(odd) td { background: var(--bg); }
+
+    /* Company card layout */
+    .company-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 14px;
+      margin-top: 4px;
+    }
+    .card {
+      background: white;
+      border: 1px solid var(--gray-light);
+      border-radius: 4px;
+      padding: 12px 14px;
+    }
+    .card h3 { margin-top: 0; font-size: clamp(11px, 1.1vw, 13px); }
+    .card ul li { font-size: clamp(9px, 0.95vw, 11.5px); }
+    .verdict {
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: var(--accent-bg);
+      border-left: 4px solid var(--blue);
+      border-radius: 0 4px 4px 0;
+      font-size: clamp(11px, 1.1vw, 13px);
+    }
+    .verdict strong { color: var(--navy); }
+    .inn-badge {
+      display: inline-block;
+      background: var(--navy);
+      color: white;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 3px;
+      margin-bottom: 10px;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 3px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .badge-high { background: #d4edda; color: var(--green); }
+    .badge-mid { background: #fff3cd; color: var(--orange-dark); }
+    .badge-low { background: #f8d7da; color: var(--red); }
+
+    .rank-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px; height: 24px;
+      background: var(--orange);
+      color: white;
+      border-radius: 50%;
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .note { font-size: 11px; color: var(--gray); font-style: italic; margin-bottom: 8px; }
+
+    a {
+      color: var(--blue);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    a:hover { color: var(--navy); }
+    a:visited { color: #2c5f8a; }
+
+    .disc-zap1 { background: #fff8e6 !important; }
+    .disc-zap2 { background: #fde8ea !important; }
+    th.disc-zap1 { background: #f1bb17 !important; color: var(--dark) !important; }
+    th.disc-zap2 { background: #df8a95 !important; color: var(--dark) !important; }
+
+    .highlight-box {
+      background: var(--accent-bg);
+      border: 2px solid var(--blue);
+      border-radius: 4px;
+      padding: 14px 18px;
+      margin-top: 16px;
+      font-size: clamp(11px, 1.1vw, 13px);
+      line-height: 1.55;
+    }
+
+    /* Thumbnails */
+    .thumbs {
+      display: flex;
+      gap: 6px;
+      padding: 8px 20px;
+      background: var(--dark);
+      overflow-x: auto;
+      flex-shrink: 0;
+      height: var(--thumbs-h);
+      z-index: 100;
+    }
+    .thumb {
+      flex-shrink: 0;
+      width: 72px;
+      height: 40px;
+      border-radius: 3px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: white;
+      background: var(--navy);
+      transition: border-color 0.15s;
+    }
+    .thumb:hover { border-color: var(--blue-light); }
+    .thumb.active { border-color: var(--orange); background: var(--blue); }
+    .thumb.t-title { background: #0072a1; }
+
+    @media print {
+      body { background: white; overflow: visible; height: auto; }
+      .toolbar, .thumbs { display: none; }
+      .main { padding: 0; }
+      .slide-viewport { width: 100%; box-shadow: none; border-radius: 0; }
+      .slide { display: flex !important; opacity: 1 !important; position: relative; page-break-after: always; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="toolbar-left">
+    <span class="brand">АКОНСТРАНС</span>
+    <span class="toolbar-title">Сравнительный анализ контрагентов</span>
+  </div>
+  <div class="toolbar-right">
+    <button class="btn btn-outline" onclick="prev()">← Назад</button>
+    <span class="slide-counter" id="counter">1 / 10</span>
+    <button class="btn btn-outline" onclick="next()">Вперёд →</button>
+    <button class="btn" onclick="window.print()">Сохранить PDF</button>
+  </div>
+</div>
+
+<div class="main">
+  <div class="slide-viewport" id="viewport">
+
+    <!-- SLIDE 1 -->
+    <div class="slide slide-title active" data-slide="1">
+      <div class="title-content">
+        <h1>Сравнительный анализ<br>потенциальных контрагентов</h1>
+        <p class="subtitle">Светотехническая и смежная продукция для объектов инфраструктуры</p>
+        <p class="author">Подготовила: <strong>Лобова Татьяна Александровна</strong></p>
+        <p class="author">ООО «АконсТранс» — строительная компания</p>
+        <p class="author">Июнь 2026</p>
+      </div>
+    </div>
+
+    <!-- SLIDE 2 -->
+    <div class="slide slide-content" data-slide="2">
+      <div class="slide-header">
+        <h2>Цель и основание анализа</h2>
+        <span class="logo-text">АконсТранс</span>
+      </div>
+      <div class="slide-body">
+        <ul>
+          <li>Предварительная оценка четырёх организаций на предмет перспективы сотрудничества с ООО «АконсТранс».</li>
+          <li>Анализ по регистрационным данным, проектной активности, продуктовой линейке, репутации и финансовой устойчивости.</li>
+          <li>Использованы две аналитические записки и независимая верификация открытых источников.</li>
+          <li>Особое внимание — применимости продукции для объектов ЖД и строительной инфраструктуры.</li>
+        </ul>
+        <h3>Объекты анализа</h3>
+        <table>
+          <tr><th style="width:4%">№</th><th>Компания</th><th style="width:14%">ИНН</th><th style="width:20%">Сегмент</th></tr>
+          <tr><td class="center">1</td><td>АО «Ардатовский светотехнический завод» (АСТЗ)</td><td>1301011495</td><td>Светотехника</td></tr>
+          <tr><td class="center">2</td><td>ООО «КМ-Профиль»</td><td>5024094889</td><td>Кабеленесущие системы</td></tr>
+          <tr><td class="center">3</td><td>ООО «Технологии света»</td><td>6123016770</td><td>LED-освещение</td></tr>
+          <tr><td class="center">4</td><td>АО «Ледванс»</td><td>6731002815</td><td>Светотехника (бренд)</td></tr>
+        </table>
+      </div>
+      <div class="slide-footer">
+        <span>ООО «АконсТранс» | Сравнительный анализ контрагентов</span>
+        <span>Лобова Татьяна А. | 2 / 10</span>
+      </div>
+    </div>
+
+    <!-- SLIDE 3 -->
+    <div class="slide slide-content" data-slide="3">
+      <div class="slide-header">
+        <h2>Сверка расхождений в источниках</h2>
+        <span class="logo-text">АконсТранс</span>
+      </div>
+      <div class="slide-body">
+        <p class="lead">При анализе двух независимых записок выявлены существенные расхождения. Ниже — уточнённая позиция на основании проверки официальных сайтов и реестров.</p>
+        <table>
+          <tr>
+            <th style="width:16%">Компания</th>
+            <th style="width:20%" class="disc-zap1">Записка 1</th>
+            <th style="width:20%" class="disc-zap2">Записка 2</th>
+            <th>Верифицированные данные</th>
+          </tr>
+          <tr>
+            <td><strong>ООО «КМ-Профиль»</strong></td>
+            <td class="disc-zap1"><span class="badge badge-high">Лидер рейтинга</span><br>Высокая оценка по всем критериям</td>
+            <td class="disc-zap2"><span class="badge badge-low">Не рекомендован</span><br>Нет сайта, 84 и/п</td>
+            <td>Сайт <a href="https://km1.ru" target="_blank" rel="noopener">km1.ru</a> подтверждён. Производитель кабеленесущих систем. Выручка 2023–2024 ~1,2–1,8 млрд ₽. Судебная активность требует проверки.</td>
+          </tr>
+          <tr>
+            <td><strong>ООО «Технологии света»</strong></td>
+            <td class="disc-zap1"><span class="badge badge-mid">Средне-высокая</span><br>Производитель LED-светильников</td>
+            <td class="disc-zap2"><span class="badge badge-low">Нет данных</span><br>Информация не найдена</td>
+            <td>Компания существует (Таганрог, с 2010 г.), сайт <a href="https://tl-led.ru" target="_blank" rel="noopener">tl-led.ru</a>, широкая линейка LED-светильников.</td>
+          </tr>
+          <tr>
+            <td><strong>АО «АСТЗ»</strong></td>
+            <td class="disc-zap1"><span class="badge badge-mid">Средне-высокая</span><br>Перспективен для проектов</td>
+            <td class="disc-zap2"><span class="badge badge-mid">Средняя</span><br>Рабочий вариант с проверкой</td>
+            <td>Выручка 2024 ~3 млрд ₽, прибыль ~205 млн ₽. <a href="https://astz.ru" target="_blank" rel="noopener">astz.ru</a>. Реестр Минпромторга. Судебные риски как ответчик.</td>
+          </tr>
+          <tr>
+            <td><strong>АО «Ледванс»</strong></td>
+            <td class="disc-zap1"><span class="badge badge-high">Высокая</span><br>2-е место в рейтинге</td>
+            <td class="disc-zap2"><span class="badge badge-high">Рекомендован</span><br>Надёжный партнёр</td>
+            <td>Подтверждено: крупный бренд, УК 334,5 млн ₽, <a href="https://ledvance.ru" target="_blank" rel="noopener">ledvance.ru</a>, федеральные проекты.</td>
+          </tr>
+        </table>
+      </div>
+      <div class="slide-footer">
+        <span>ООО «АконсТранс» | Сравнительный анализ контрагентов</span>
+        <span>Лобова Татьяна А. | 3 / 10</span>
+      </div>
+    </div>
+
+    <!-- SLIDE 4: АСТЗ -->
+    <div class="slide slide-content" data-slide="4">
+      <div class="slide-header">
+        <h2>АО «Ардатовский светотехнический завод» (АСТЗ)</h2>
+        <span class="logo-text">АконсТранс</span>
+      </div>
+      <div class="slide-body">
+        <span class="inn-badge">ИНН 1301011495</span>
+        <div class="company-grid">
+          <div class="card">
+            <h3>Ключевые факты</h3>
+            <ul>
+              <li>Основан в 1949 г., Республика Мордовия, рп. Тургенево</li>
+              <li>Сайт: <a href="https://astz.ru" target="_blank" rel="noopener">astz.ru</a>. Гендиректор — Аверьянов Г.В.</li>
+              <li>Выручка 2024 — ~3 млрд ₽, прибыль — ~205 млн ₽</li>
+              <li>Реестр российской промышленной продукции (Минпромторг)</li>
+              <li>20+ серий светильников, LED, УФ-облучатели</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Преимущества</h3>
+            <ul>
+              <li>Отечественный производитель с госреестром</li>
+              <li>Участие в крупных объектах (Нац. космический центр)</li>
+              <li>Подходит для освещения учреждений и инфраструктуры</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Риски</h3>
+            <ul>
+              <li>12+ судебных дел как ответчик</li>
+              <li>Нестабильная финансовая динамика по годам</li>
+              <li>Нужен референс-лист и отчётность за 2–3 года</li>
+            </ul>
+          </div>
+        </div>
+        <div class="verdict"><strong>Оценка:</strong> Средне-высокая — рабочий вариант при дополнительной проверке</div>
+      </div>
+      <div class="slide-footer">
+        <span>ООО «АконсТранс» | Сравнительный анализ контрагентов</span>
+        <span>Лобова Татьяна А. | 4 / 10</span>
+      </div>
+    </div>
+
+    <!-- SLIDE 5: КМ-Профиль -->
+    <div class="slide slide-content" data-slide="5">
+      <div class="slide-header">
+        <h2>ООО «КМ-Профиль» (бренд «СИСТЕМА КМ»)</h2>
+        <span class="logo-text">АконсТранс</span>
+      </div>
+      <div class="slide-body">
+        <span class="inn-badge">ИНН 5024094889</span>
+        <div class="company-grid">
+          <div class="card">
+            <h3>Ключевые факты</h3>
+            <ul>
+              <li>Московская обл., Красногорск, с 2008 г.</li>
+              <li>Сайты: <a href="https://km1.ru" target="_blank" rel="noopener">km1.ru</a>, <a href="https://km-profil.ru" target="_blank" rel="noopener">km-profil.ru</a>. Площадь >11 000 м²</li>
+              <li>Кабельные лотки, консоли, молниезащита, Strut</li>
+              <li>Выручка 2023 — ~1,19 млрд ₽, прибыль ~55 млн ₽</li>
+              <li>ОКВЭД: строительные металлоконструкции</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Преимущества</h3>
+            <ul>
+              <li>Релевантен для строительства и ЖД-инфраструктуры</li>
+              <li>BIM-библиотеки, техническая поддержка</li>
+              <li>Сильная финансовая динамика, реальное производство</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Риски</h3>
+            <ul>
+              <li>Высокая судебная активность — критично проверить</li>
+              <li>Уставной капитал 11 000 ₽ при крупной выручке</li>
+              <li>Юридическая экспертиза перед предоплатой</li>
+            </ul>
+          </div>
+        </div>
+        <div class="verdict"><strong>Оценка:</strong> Средне-высокая — перспективен для кабельных систем, с осторожностью</div>
+      </div>
+      <div class="slide-footer">
+        <span>ООО «АконсТранс» | Сравнительный анализ контрагентов</span>
+        <span>Лобова Татьяна А. | 5 / 10</span>
+      </div>
+    </div>
+
+    <!-- SLIDE 6: Технологии света -->
+    <div class="slide slide-content" data-slide="6">
+      <div class="slide-header">
+        <h2>ООО «Технологии света»</h2>
+        <span class="logo-text">АконсТранс</span>
+      </div>
+      <div class="slide-body">
+        <span class="inn-badge">ИНН 6123016770</span>
+        <div class="company-grid">
+          <div class="card">
+            <h3>Ключевые факты</h3>
+            <ul>
+              <li>Таганрог, с 2010 г. Сайт: <a href="https://tl-led.ru" target="_blank" rel="noopener">tl-led.ru</a></li>
+              <li>LED: промышленные, уличные, офисные, фито</li>
+              <li>Бренды ATAMAN, ЕСАУЛ. Сертифицированная продукция</li>
+              <li>ОКВЭД 27.40 — осветительное оборудование</li>
+              <li>Финансовая аналитика ограничена</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Преимущества</h3>
+            <ul>
+              <li>Конкурентное соотношение цена/качество</li>
+              <li>Полный производственный цикл</li>
+              <li>Нишевый поставщик для типовых LED-решений</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Риски</h3>
+            <ul>
+              <li>Меньший масштаб vs Ледванс и АСТЗ</li>
+              <li>Ограниченная прозрачность финансов</li>
+              <li>Нужна отчётность и референсы по объектам</li>
+            </ul>
+          </div>
+        </div>
+        <div class="verdict"><strong>Оценка:</strong> Средняя — нишевый производитель, перспективен после верификации</div>
+      </div>
+      <div class="slide-footer">
+        <span>ООО «АконсТранс» | Сравнительный анализ контрагентов</span>
+        <span>Лобова Татьяна А. | 6 / 10</span>
+      </div>
+    </div>
+
+    <!-- SLIDE 7: Ледванс -->
+    <div class="slide slide-content" data-slide="7">
+      <div class="slide-header">
+        <h2>АО «Ледванс» (Ledvance)</h2>
+        <span class="logo-text">АконсТранс</span>
+      </div>
+      <div class="slide-body">
+        <span class="inn-badge">ИНН 6731002815</span>
+        <div class="company-grid">
+          <div class="card">
+            <h3>Ключевые факты</h3>
+            <ul>
+              <li>Москва, ул. Большая Тульская, 11</li>
+              <li>Сайт: <a href="https://ledvance.ru" target="_blank" rel="noopener">ledvance.ru</a>. Тел.: +7 (495) 935-70-70</li>
+              <li>УК — 334,5 млн ₽. Преемник традиций Osram</li>
+              <li>Лампы, светильники, умные системы освещения</li>
+              <li>Федеральные проекты модернизации освещения</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Преимущества</h3>
+            <ul>
+              <li>Мировой бренд №2 на рынке освещения</li>
+              <li>Максимальная прозрачность и предсказуемость</li>
+              <li>Широкий ассортимент — от ламп до прожекторов</li>
+              <li>В судах преимущественно истец — защита прав</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Риски</h3>
+            <ul>
+              <li>Длительные согласования, жёсткие условия</li>
+              <li>Цены выше no-name производителей</li>
+              <li>Сложная юридическая структура при крупных контрактах</li>
+            </ul>
+          </div>
+        </div>
+        <div class="verdict"><strong>Оценка:</strong> Высокая — наиболее надёжный партнёр по светотехнике</div>
+      </div>
+      <div class="slide-footer">
+        <span>ООО «АконсТранс» | Сравнительный анализ контрагентов</span>
+        <span>Лобова Татьяна А. | 7 / 10</span>
+      </div>
+    </div>
+
+    <!-- SLIDE 8: Table -->
+    <div class="slide slide-content" data-slide="8">
+      <div class="slide-header">
+        <h2>Сводная сравнительная таблица</h2>
+        <span class="logo-text">АконсТранс</span>
+      </div>
+      <div class="slide-body">
+        <p class="note">* По ООО «КМ-Профиль»: 84 исполнительных производства — требует актуальной проверки через ФССП.</p>
+        <table>
+          <tr>
+            <th>Компания</th><th>Сайт</th><th>Продукция</th><th>Финансы</th>
+            <th>Репутация</th><th>Риски</th><th>Оценка</th><th class="center">Место</th>
+          </tr>
+          <tr>
+            <td><strong>АО «Ледванс»</strong></td><td><a href="https://ledvance.ru" target="_blank" rel="noopener">ledvance.ru</a></td>
+            <td>Светотехника (мировой бренд)</td>
+            <td><span class="badge badge-high">Высокая</span><br>УК 334,5 млн ₽</td>
+            <td><span class="badge badge-high">Высокая</span></td>
+            <td>Корп. процедуры</td>
+            <td><span class="badge badge-high">Высокая</span></td>
+            <td class="center"><span class="rank-num">1</span></td>
+          </tr>
+          <tr>
+            <td><strong>ООО «КМ-Профиль»</strong></td><td><a href="https://km1.ru" target="_blank" rel="noopener">km1.ru</a></td>
+            <td>Кабеленесущие системы</td>
+            <td><span class="badge badge-high">Высокая</span><br>~1,2–1,8 млрд ₽</td>
+            <td><span class="badge badge-mid">Средне-высокая</span></td>
+            <td>Судебная активность</td>
+            <td><span class="badge badge-mid">Средне-высокая</span></td>
+            <td class="center"><span class="rank-num">2</span></td>
+          </tr>
+          <tr>
+            <td><strong>АО «АСТЗ»</strong></td><td><a href="https://astz.ru" target="_blank" rel="noopener">astz.ru</a></td>
+            <td>Светотехника, реестр Минпромторга</td>
+            <td><span class="badge badge-high">Высокая</span><br>~3 млрд ₽ (2024)</td>
+            <td><span class="badge badge-mid">Средняя</span></td>
+            <td>Судебные споры</td>
+            <td><span class="badge badge-mid">Средне-высокая</span></td>
+            <td class="center"><span class="rank-num">3</span></td>
+          </tr>
+          <tr>
+            <td><strong>ООО «Технологии света»</strong></td><td><a href="https://tl-led.ru" target="_blank" rel="noopener">tl-led.ru</a></td>
+            <td>LED-светильники</td>
+            <td><span class="badge badge-mid">Средняя</span></td>
+            <td><span class="badge badge-mid">Средняя</span></td>
+            <td>Малый масштаб</td>
+            <td><span class="badge badge-mid">Средняя</span></td>
+            <td class="center"><span class="rank-num">4</span></td>
+          </tr>
+        </table>
+      </div>
+      <div class="slide-footer">
+        <span>ООО «АконсТранс» | Сравнительный анализ контрагентов</span>
+        <span>Лобова Татьяна А. | 8 / 10</span>
+      </div>
+    </div>
+
+    <!-- SLIDE 9: Ranking -->
+    <div class="slide slide-content" data-slide="9">
+      <div class="slide-header">
+        <h2>Итоговый рейтинг и рекомендации</h2>
+        <span class="logo-text">АконсТранс</span>
+      </div>
+      <div class="slide-body">
+        <h3>Рейтинг для ООО «АконсТранс»</h3>
+        <table>
+          <tr><th class="center" style="width:8%">Место</th><th style="width:22%">Компания</th><th style="width:22%">Рекомендация</th><th>Обоснование</th></tr>
+          <tr>
+            <td class="center"><span class="rank-num">1</span></td>
+            <td><strong>АО «Ледванс»</strong></td>
+            <td><span class="badge badge-high">Рекомендован</span></td>
+            <td>Надёжность, бренд, прозрачность, федеральный опыт</td>
+          </tr>
+          <tr>
+            <td class="center"><span class="rank-num">2</span></td>
+            <td><strong>ООО «КМ-Профиль»</strong></td>
+            <td><span class="badge badge-mid">С проверкой</span></td>
+            <td>Релевантен для кабельных систем на объектах строительства</td>
+          </tr>
+          <tr>
+            <td class="center"><span class="rank-num">3</span></td>
+            <td><strong>АО «АСТЗ»</strong></td>
+            <td><span class="badge badge-mid">Рабочий вариант</span></td>
+            <td>Отечественная светотехника, реестр Минпромторга</td>
+          </tr>
+          <tr>
+            <td class="center"><span class="rank-num">4</span></td>
+            <td><strong>ООО «Технологии света»</strong></td>
+            <td><span class="badge badge-low">Запросить данные</span></td>
+            <td>Нишевый LED-производитель, нужна отчётность</td>
+          </tr>
+        </table>
+        <h3>Практические рекомендации</h3>
+        <ul>
+          <li>Для стандартизированной светотехники — начать переговоры с АО «Ледванс».</li>
+          <li>Для кабеленесущих систем — рассмотреть ООО «КМ-Профиль» после юридической проверки.</li>
+          <li>Для проектов с реестром Минпромторга — включить АО «АСТЗ» в short-list.</li>
+          <li>По всем контрагентам запросить отчётность, референс-листы, договоры, гарантии.</li>
+        </ul>
+      </div>
+      <div class="slide-footer">
+        <span>ООО «АконсТранс» | Сравнительный анализ контрагентов</span>
+        <span>Лобова Татьяна А. | 9 / 10</span>
+      </div>
+    </div>
+
+    <!-- SLIDE 10: Conclusion -->
+    <div class="slide slide-content" data-slide="10">
+      <div class="slide-header">
+        <h2>Заключение</h2>
+        <span class="logo-text">АконсТранс</span>
+      </div>
+      <div class="slide-body">
+        <p>По совокупности верифицированных признаков наиболее перспективным контрагентом в сегменте <strong>светотехники</strong> является <strong>АО «Ледванс»</strong>. Для <strong>кабеленесущих систем</strong>, критически важных при строительстве инфраструктуры, наиболее релевантен <strong>ООО «КМ-Профиль»</strong> — при условии подтверждения отсутствия критических юридических рисков.</p>
+        <p style="margin-top:12px"><strong>АО «АСТЗ»</strong> представляет интерес для проектных закупок отечественной светотехники. <strong>ООО «Технологии света»</strong> — альтернативный нишевый поставщик после получения финансовой отчётности.</p>
+        <div class="highlight-box">
+          Для принятия окончательного решения рекомендуется провести углублённую проверку (due diligence): выписка ЕГРЮЛ, бухгалтерский баланс, референс-листы, анализ судебной практики и типовые условия поставки.
+        </div>
+        <p style="margin-top:24px"><strong>Подготовила: Лобова Татьяна Александровна</strong></p>
+        <p>ООО «АконсТранс» | <a href="https://aconstrans.ru" target="_blank" rel="noopener">aconstrans.ru</a> | +7 (343) 289-89-80</p>
+      </div>
+      <div class="slide-footer">
+        <span>ООО «АконсТранс» | Сравнительный анализ контрагентов</span>
+        <span>Лобова Татьяна А. | 10 / 10</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="thumbs" id="thumbs"></div>
+
+<script>
+  const TOTAL = 10;
+  let current = 1;
+
+  const labels = [
+    "Титул", "Цель", "Сверка", "АСТЗ", "КМ-Профиль",
+    "Тех. света", "Ледванс", "Таблица", "Рейтинг", "Итог"
+  ];
+
+  // Build thumbnails
+  const thumbsEl = document.getElementById("thumbs");
+  for (let i = 1; i <= TOTAL; i++) {
+    const t = document.createElement("div");
+    t.className = "thumb" + (i === 1 ? " t-title active" : "");
+    t.textContent = i;
+    t.title = labels[i - 1];
+    t.onclick = () => goTo(i);
+    thumbsEl.appendChild(t);
+  }
+
+  function goTo(n) {
+    if (n < 1 || n > TOTAL) return;
+    current = n;
+    document.querySelectorAll(".slide").forEach(s => {
+      s.classList.toggle("active", +s.dataset.slide === n);
+    });
+    document.querySelectorAll(".thumb").forEach((t, i) => {
+      t.classList.toggle("active", i + 1 === n);
+    });
+    document.getElementById("counter").textContent = n + " / " + TOTAL;
+    // Update footers dynamically
+    document.querySelectorAll(".slide-footer span:last-child").forEach((el, i) => {
+      const slideNum = i + 2; // footers start from slide 2
+      if (slideNum <= TOTAL) el.textContent = "Лобова Татьяна А. | " + slideNum + " / " + TOTAL;
+    });
+  }
+
+  function next() { goTo(current + 1); }
+  function prev() { goTo(current - 1); }
+
+  document.addEventListener("keydown", e => {
+    if (e.target.closest("a")) return;
+    if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); next(); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); prev(); }
+    if (e.key === "Home") goTo(1);
+    if (e.key === "End") goTo(TOTAL);
+  });
+</script>
+</body>
+</html>
